@@ -10,6 +10,10 @@ export const catalog = [
     "type": "poem"
   },
   {
+    "name": "演员",
+    "type": "song"
+  },
+  {
     "name": "赠卫八处士",
     "type": "poem"
   }
