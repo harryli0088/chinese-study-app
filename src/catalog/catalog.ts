@@ -10,8 +10,20 @@ export const catalog = [
     "type": "poem"
   },
   {
+    "name": "枪械及零件词汇",
+    "type": "vocab"
+  },
+  {
+    "name": "枪械安全规则",
+    "type": "vocab"
+  },
+  {
     "name": "演员",
     "type": "song"
+  },
+  {
+    "name": "网球词汇",
+    "type": "vocab"
   },
   {
     "name": "赠卫八处士",

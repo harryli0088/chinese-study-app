@@ -10,12 +10,12 @@ import { data } from "./data"
 const UnprocessedItemSchema = z.object({
   chinese: z.object({
     title: z.string().min(1),
-    author: z.string().min(1),
+    author: z.string(),
     content: z.string().min(1),
   }),
   translation: z.object({
     title: z.string().min(1),
-    author: z.string().min(1),
+    author: z.string(),
     content: z.string().min(1),
   }),
   type: z.string().min(1),
