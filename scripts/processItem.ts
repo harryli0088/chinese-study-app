@@ -40,6 +40,9 @@ if (!result.success) {
   throw new Error("Invalid JSON structure");
 }
 const DATA = result.data;
+if(DATA.chinese.content.split("\n").length !== DATA.translation.content.split("\n").length) {
+  throw new Error(`Chinese content (${DATA.chinese.content.split("\n").length}) and translated content (${DATA.translation.content.split("\n").length}) do not have the same number of lines`)
+}
 console.log("Input data has a valid schema. Processing...")
 
 
@@ -55,8 +58,13 @@ function processText(text:string) {
       lookupWithFallback(row,t)
     }
     else if(t === "\n") {
-      row = [];
-      output.push(row);
+      if(row.length === 0) {
+        output.push([["\n","\n",null]]);
+      }
+      else {
+        row = [];
+        output.push(row);
+      }
     }
     else {
       row.push([t,"",null]);

@@ -93,6 +93,7 @@ function Settings() {
 }
 
 function Item({ item }: { item: ItemType }) {
+  console.log("item",item)
   return (
     <Container>
       <RenderProcessedTokens processedTokens={item.processed.title} translation={item.translation.title} title />
@@ -123,7 +124,12 @@ function RenderProcessedTokens({
         {processedTokens.map((row, i) => {
           return (
             <Fragment key={i}>
-              <Tag>{row.map(([token,pinyin,searchResult],j) => <TokenWithPopover key={j} pinyin={pinyin} searchResult={searchResult} token={token}/>)}</Tag>
+              <Tag>
+                {row.map(([token,pinyin,searchResult],j) => {
+                  if(token==="\n") return <br key={j}/>;
+                  return <TokenWithPopover key={j} pinyin={pinyin} searchResult={searchResult} token={token}/>
+                })}
+              </Tag>
               {showTranslation && <p className="translation">{translationRows[i]}</p>}
             </Fragment>
           )

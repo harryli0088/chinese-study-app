@@ -10,6 +10,10 @@ export const catalog = [
     "type": "poem"
   },
   {
+    "name": "晴天",
+    "type": "song"
+  },
+  {
     "name": "枪械及零件词汇",
     "type": "vocab"
   },
@@ -27,6 +31,10 @@ export const catalog = [
   },
   {
     "name": "赠卫八处士",
+    "type": "poem"
+  },
+  {
+    "name": "静夜思",
     "type": "poem"
   }
 ];
