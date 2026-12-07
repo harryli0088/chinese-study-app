@@ -53,16 +53,16 @@ function processText(text:string) {
 
   let row:ProcessedTokenType[] = [];
   const output:ProcessedTokenType[][] = [row];
-  tokens.forEach(t => {
+  tokens.forEach((t,i) => {
     if(t.trim()) {
       lookupWithFallback(row,t)
     }
     else if(t === "\n") {
-      if(row.length === 0) {
+      row = [];
+      if(tokens[i+1]==="\n") {
         output.push([["\n","\n",null]]);
       }
       else {
-        row = [];
         output.push(row);
       }
     }
